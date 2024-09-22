@@ -204,7 +204,7 @@ The available character sets defined in [Font Data](./Font-Data-File-Format). Em
 | EF | | | ы | ы |
 | F1 | | | Ы | Ы |
 | F2 | | | з | з |
-| F3 | | º | З | З |
+| F3 | | ° | З | З |
 | F4 | | △ | ш | ш |
 | F5 | | ◯ | Ш | Ш |
 | F6 | | ╳ | э | э |
