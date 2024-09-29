@@ -43,8 +43,8 @@ In all languages, except German, the level names in the section “Relive episod
 
 Some of them are leftovers from Manhunt (2003).
 
-| GXT KEY | ENGLISH | FRENCH | GERMAN | ITALIAN | SPANISH |
-| :-: | :-: | :-: | :-: | :-: | :-: |
+| GXT KEY | ENGLISH | FRENCH | GERMAN | ITALIAN | RUSSIAN | SPANISH |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | ACIDBOT | Bottle of Acid | Bouteille d'acide | Säureflasche | Bottiglia d'acido | Бутыль с кислотой | Botella de ácido |
 | AXE | Axe | Hache | Axt | Ascia | Топор | Hacha |
 | A_CLIP | Ammo Clip (30) | Chargeur (30) | Munitionsclip (30) | Munizioni (30) | Обойма (30) | Cargador (30) |
