@@ -38,7 +38,7 @@ In all languages, except German, the level names in the section “Relive episod
 | LVL_15 | Personality Clash | Volte-Face | Geistesspaltung | Esame di Coscienza | столкновение личностей | Conflicto Interno |
 | LVL_16 | Broadcast Interrupted | Programme Interrompu | Sendestörung | Fuori Onda | передача прервана | Fin de Emisión |
 | LVL_17 | Altered State | État Second | Zustandsveränderung | Squilibrio Mentale | измененное состояние | Estado Alterado |
-| LVL_18 | Release Therapy | Dernière Consultation | Entlassungstheraple | Riabilitazione | заключительная терапия | Teraria de Escape |
+| LVL_18 | Release Therapy | Dernière Consultation | Entlassungstheraple | Riabilitazione | заключительная терапия | Terapia de Escape |
 ## Weapon Names
 
 Some of them are leftovers from Manhunt (2003).
