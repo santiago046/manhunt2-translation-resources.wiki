@@ -13,7 +13,7 @@ The Manhunt 2 GXT file format is almost the same as for Manhunt (2003) and Grand
 
 #pragma pack(push, 1)
 typedef struct {
-    uint32_t tdatOffset;         // Offset to the corresponding TDAT entry (relative to the start of the TDAT block).
+    uint32_t tdatOffset;         // Offset to the corresponding TDAT entry (relative to the start of the string array in the TDAT block).
     char tdatEntryName[TDAT_ENTRY_NAME_LEN];  // Name of the TDAT entry (8 or 12 bytes depending on platform).
     uint32_t displayDurationMs;  // Time the text is displayed in milliseconds.
 } TKEYEntry;
