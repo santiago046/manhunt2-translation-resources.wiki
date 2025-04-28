@@ -8,8 +8,8 @@ The font.dat (Font Data) or font_rus.dat (PC Russian version) file from Manhunt 
 #pragma pack(push, 1)
 struct FontData {
     char magic[6];          // File identifier: "<FONT>"
-    uint32_t charCount;     // Total number of characters in the font (highest CharMatrix.index + 1)
-    uint32_t minChar;       // Lowest character code (always 0)
+    uint32_t maxCharCode;   // Highest character code
+    uint32_t minCharCode;   // Lowest character code (always 0)
     uint32_t fontID;        // Font identifier:
                             //   0 = t16plus (debug)
                             //   1 = font2
@@ -22,11 +22,11 @@ struct FontData {
                             // To denormalize:
                             //   fontHeight = fontHeight * 2 * smallestTextureDimension
 
-    int32_t *charMap;       // Maps character codes to corresponding indices (size: charCount + 1)
+    int32_t *charMap;       // Maps character codes to their corresponding position/index in the charMatrices array (size: maxCharCode + 1)
                             // Value -1 (0xFFFFFFFF as unsigned) means the character is not present in the texture
 
     struct CharMatrix {     // Stores texture coordinates and size for each character
-        uint32_t index;     // Character index in the texture atlas
+        uint32_t code;      // Character code
         float width;        // Normalized width of the character
                             // To normalize:   width = (charWidth / 2) / textureWidth
                             // To denormalize: charWidth = width * 2 * textureWidth
