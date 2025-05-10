@@ -1,6 +1,6 @@
 # Font Data File Format
 
-The font.dat (Font Data) or font_rus.dat (PC Russian version) file from Manhunt 2 defines available fonts and their corresponding characters.
+The font.dat (Font Data) or font_rus.dat (PC Russian version) file from Manhunt 2 defines available fonts and their corresponding characters. The file format is little-endian for all platforms except the Wii version, which uses big-endian.
 
 ```c
 #include <stdint.h>
@@ -14,38 +14,39 @@ struct FontData {
                             //   0 = t16plus (debug)
                             //   1 = font2
                             //   2 = font1
-    uint32_t matrixCount;   // Number of character matrices
-    uint32_t fontHeightPx;  // Font height in pixels (not used by the game)
+    uint32_t matrixCount;   // Number of character matrices/glyphs in the font
+    uint32_t fontHeightPx;  // Font height in pixels (unused by the game)
     float fontHeight;       // Normalized font height
                             // To normalize:
-                            //   fontHeight = fontHeight / smallestTextureDimension / 2
+                            //   fontHeight = (fontHeightPx / textureHeight) / ratio
                             // To denormalize:
-                            //   fontHeight = fontHeight * 2 * smallestTextureDimension
+                            //   fontHeightPx = fontHeight * ratio * textureHeight
+                            // 
+                            // Where ratio = 2 * (textureWidth / textureHeight).
 
     int32_t *charMap;       // Maps character codes to their corresponding position/index in the charMatrices array (size: maxCharCode + 1)
                             // Value -1 (0xFFFFFFFF as unsigned) means the character is not present in the texture
 
-    struct CharMatrix {     // Stores texture coordinates and size for each character
+    struct CharMatrix {     // Stores texture coordinates and size for each character/glyph
         uint32_t code;      // Character code
         float width;        // Normalized width of the character
-                            // To normalize:   width = (charWidth / 2) / textureWidth
-                            // To denormalize: charWidth = width * 2 * textureWidth
+                            // To normalize:   width = (charWidthPx / 2) / textureWidth
+                            // To denormalize: charWidthPx = width * 2 * textureWidth
 
         // Normalized character coordinates in font texture
-        // x1, y1, x2, y2: left edge, top edge, right edge, bottom edge
+        // (x1, y1): top-left conner
+        // (x2, y2): bottom-right conner
         // To normalize:
-        //   x = x / textureWidth, y = y / textureHeight
+        //   x = xPx / textureWidth
+        //   y = yPx / textureHeight
         // To denormalize:
-        //   x = x * textureWidth, y = y * textureHeight
+        //   xPx = x * textureWidth
+        //   yPx = y * textureHeight
         float x1, y1, x2, y2;
     } *charMatrices;        // Array of character matrices (size: matrixCount)
-} Font[3];                  // Array of 3 font data entries for different fonts (debug, font2, font1)
+} Font[3];                  // Array containing 3 fonts definition
 #pragma pack(pop)
 ```
-
-## Notes
-
-The format is big-endian for the Wii and little-endian for other platforms (PC, PSP, PS2).
 
 ## Additional Resources
 
